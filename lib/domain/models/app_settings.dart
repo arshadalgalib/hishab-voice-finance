@@ -35,6 +35,7 @@ class AppSettings {
     this.autoLockMinutes = AppDefaults.autoLockMinutes,
     this.lastBackupAt,
     this.lastExportAt,
+    this.smsImportEnabled = false,
   });
 
   static const AppSettings initial = AppSettings();
@@ -75,6 +76,11 @@ class AppSettings {
   final DateTime? lastBackupAt;
   final DateTime? lastExportAt;
 
+  /// Whether SMS messages are automatically imported into the ledger. Off by
+  /// default; the user opts in on the SMS settings screen after granting the
+  /// SMS permission.
+  final bool smsImportEnabled;
+
   bool get usesCloudSpeech =>
       voiceProviderId == 'cloud' &&
       cloudSpeechEndpoint != null &&
@@ -108,6 +114,7 @@ class AppSettings {
     int? autoLockMinutes,
     DateTime? lastBackupAt,
     DateTime? lastExportAt,
+    bool? smsImportEnabled,
   }) {
     return AppSettings(
       onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
@@ -144,6 +151,7 @@ class AppSettings {
       autoLockMinutes: autoLockMinutes ?? this.autoLockMinutes,
       lastBackupAt: lastBackupAt ?? this.lastBackupAt,
       lastExportAt: lastExportAt ?? this.lastExportAt,
+      smsImportEnabled: smsImportEnabled ?? this.smsImportEnabled,
     );
   }
 
@@ -172,6 +180,7 @@ class AppSettings {
     'autoLockMinutes': autoLockMinutes,
     'lastBackupAt': lastBackupAt?.toIso8601String(),
     'lastExportAt': lastExportAt?.toIso8601String(),
+    'smsImportEnabled': smsImportEnabled,
   };
 
   static AppSettings fromJson(Map<String, Object?> json) {
@@ -228,6 +237,7 @@ class AppSettings {
           read<int>('autoLockMinutes') ?? AppDefaults.autoLockMinutes,
       lastBackupAt: readDate('lastBackupAt'),
       lastExportAt: readDate('lastExportAt'),
+      smsImportEnabled: read<bool>('smsImportEnabled') ?? false,
     );
   }
 

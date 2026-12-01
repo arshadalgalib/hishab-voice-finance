@@ -142,6 +142,33 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 16),
+            SectionCard(
+              title: 'SMS import',
+              child: Column(
+                children: [
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: settings.smsImportEnabled,
+                    title: const Text('Auto-import SMS'),
+                    subtitle: const Text(
+                      'Create ledger entries from incoming SMS messages',
+                    ),
+                    onChanged: (value) => _writeSettings(
+                      context,
+                      ref,
+                      (current) => current.copyWith(smsImportEnabled: value),
+                    ),
+                  ),
+                  _NavTile(
+                    icon: Icons.sms_outlined,
+                    title: 'Review pending SMS',
+                    subtitle: 'Import messages waiting for review',
+                    onTap: () => context.push('/sms/import'),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
             const SectionCard(
               title: 'About',
               child: Column(

@@ -23,6 +23,8 @@ import '../data/services/backup_service.dart';
 import '../data/services/csv_export_service.dart';
 import '../data/services/notification_service.dart';
 import '../data/services/seed_service.dart';
+import '../features/sms/application/sms_import_service.dart';
+import '../features/sms/data/sms_repository.dart';
 import '../domain/enums.dart';
 import '../domain/models/aggregates.dart';
 import '../domain/models/app_settings.dart';
@@ -157,6 +159,28 @@ final transactionServiceProvider = Provider<TransactionService>(
     clock: ref.watch(clockProvider),
   ),
 );
+
+/// Reads and writes `sms_import_records`. Used by the SMS receiver, the import
+/// service and the pending-imports screen.
+final smsRepositoryProvider = Provider<SmsRepository>((ref) {
+  return SmsRepository(db: ref.watch(appDatabaseProvider));
+});
+
+/// Imports pending SMS records into the ledger through [TransactionService],
+/// so an imported SMS follows the exact same validation and dedupe rules as a
+/// manual entry.
+final smsImportServiceProvider = Provider<SmsImportService>((ref) {
+  return SmsImportService(
+    db: ref.watch(appDatabaseProvider),
+    smsRepository: ref.watch(smsRepositoryProvider),
+    transactionService: ref.watch(transactionServiceProvider),
+    wallets: ref.watch(walletRepositoryProvider),
+    categories: ref.watch(categoryRepositoryProvider),
+    ids: ref.watch(idGeneratorProvider),
+    clock: ref.watch(clockProvider),
+    settings: ref.watch(settingsRepositoryProvider),
+  );
+});
 
 final reportServiceProvider = Provider<ReportService>(
   (ref) =>

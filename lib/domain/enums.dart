@@ -69,6 +69,20 @@ enum TransactionSource {
       );
 }
 
+/// Processing status of an SMS message imported into the ledger.
+enum SmsImportStatus {
+  pending,
+  processed,
+  skipped,
+  failed;
+
+  static SmsImportStatus fromId(String value) =>
+      SmsImportStatus.values.firstWhere(
+        (status) => status.name == value,
+        orElse: () => SmsImportStatus.pending,
+      );
+}
+
 enum BudgetPeriod {
   weekly,
   monthly,

@@ -388,3 +388,70 @@ class AuditLogs extends Table {
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
+
+/// One SMS message received from the device and waiting to be imported into
+/// the ledger. The parser fills in `amountPoisha`, `parsedType`, `walletId`,
+/// `categoryId` and `description`; `transactionId` is set once a ledger row
+/// has been created from this record.
+///
+/// The `fingerprint` column is a sha256 of the canonicalised message (sender +
+/// body + amount + minute), so the same SMS can never be imported twice.
+@DataClassName('SmsImportRecordRow')
+class SmsImportRecords extends Table {
+  TextColumn get id => text()();
+
+  /// Sender address (phone number or shortcode), e.g. `+88017xxxxxxxx` or
+  /// `BKASH`.
+  TextColumn get address => text().nullable()();
+
+  /// Full message body exactly as received.
+  TextColumn get body => text()();
+
+  /// When the device received the SMS.
+  DateTimeColumn get receivedAt => dateTime()();
+
+  /// Derived `yyyy-MM-dd` key of `receivedAt` for fast day-range filtering.
+  TextColumn get dayKey => text().withLength(min: 10, max: 10)();
+
+  /// sha256 fingerprint used for dedupe — unique across the table.
+  TextColumn get fingerprint => text()();
+
+  DateTimeColumn get createdAt => dateTime()();
+
+  TextColumn get status => textEnum<SmsImportStatus>()();
+
+  /// Parsed amount in poisha, null when parsing failed or has not run yet.
+  IntColumn get amountPoisha => integer().nullable()();
+
+  /// Transaction type the parser decided, null when undecided.
+  TextColumn get parsedType => textEnum<TransactionType>().nullable()();
+
+  /// Wallet the parser matched, null when ambiguous or unmatched.
+  TextColumn get walletId => text().nullable().customConstraint(
+    'REFERENCES wallets (id) ON DELETE SET NULL',
+  )();
+
+  /// Category the parser matched, null when ambiguous or unmatched.
+  TextColumn get categoryId => text().nullable().customConstraint(
+    'REFERENCES categories (id) ON DELETE SET NULL',
+  )();
+
+  /// The ledger transaction created from this record, if any.
+  TextColumn get transactionId => text().nullable().customConstraint(
+    'REFERENCES transactions (id) ON DELETE SET NULL',
+  )();
+
+  /// Human-readable description / merchant extracted from the message.
+  TextColumn get description => text().nullable()();
+
+  /// Error message when `status` is `failed`, null otherwise.
+  TextColumn get error => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<Set<Column>>? get uniqueKeys => [
+    {fingerprint},
+  ];
+}
