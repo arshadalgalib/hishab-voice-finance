@@ -179,7 +179,7 @@ class SettingsScreen extends ConsumerWidget {
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                   SizedBox(height: 4),
-                  Text('Version 1.0.0+1'),
+                  Text('Version 1.1.0+2'),
                   SizedBox(height: 12),
                   Text(
                     'Everything you record is stored on this device, in a local '

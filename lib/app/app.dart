@@ -10,7 +10,7 @@ import 'theme.dart';
 
 /// Display name shown by the task switcher and the about screen.
 const String kAppName = 'Hishab — Voice Finance';
-const String kAppVersion = '1.0.0+1';
+const String kAppVersion = '1.1.0+2';
 
 /// Root widget.
 ///
