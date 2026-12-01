@@ -505,6 +505,13 @@ pending" check, and uses a tall surface so no control is off-screen.
 - [x] Typed-transcript fallback when the speech engine is unavailable.
 - [x] Versioned parser test corpus (bn / banglish / en).
 
+**SMS import (optional)**
+- [x] `RECEIVE_SMS` / `READ_SMS` permission, requested at runtime via a native MethodChannel.
+- [x] Incoming SMS is parsed with the same pipeline as voice (amount, wallet, category, direction).
+- [x] Deduplication by message fingerprint; probable-transaction duplicate check before writing.
+- [x] Pending imports queue for review; auto-import is opt-in and confidence-gated.
+- [x] Background processing via WorkManager + a headless Flutter engine; nothing is written without review unless the user enables it.
+
 **Money management**
 - [x] Budgets (weekly/monthly/yearly/custom) with thresholds and non-repeating notifications.
 - [x] Reports: income vs expense, net flow, category breakdown, wallet balances, 6-month trend, budget performance.
@@ -547,6 +554,10 @@ claims):
 18. **Opening-balance change** writes an audit entry.
 19. **Reports** separate income/expense/transfers; **budgets** fire a threshold alert once; **goals** move money as a transfer; **loans** treat principal as bookkeeping unless cash movement is opted in and refuse over-repayment; **recurring** posting is idempotent and "skip" writes nothing but advances the due date.
 20. **Backup** round-trips every table, encrypts/decrypts with a password, and rejects non-backup files; **CSV export** writes the expected header/format and stable file names; **seeding** is idempotent.
+21. **SMS parse** — Bengali `বিকাশ থেকে ২৫০ টাকা বাজার করেছি` → expense, 25,000 poisha, bKash wallet, Food & Dining category.
+22. **SMS parse** — English `Salary 30000 taka credited to City Bank` → income, 3,000,000 poisha, bank wallet, Salary category.
+23. **SMS dedupe** — same fingerprint (sender + body + amount + minute) is not re-imported.
+24. **SMS migration** — a v1 database upgrades to v2 and gains `sms_import_records` with a UNIQUE fingerprint; existing data is intact.
 
 ---
 
@@ -572,6 +583,12 @@ claims):
 - **Notifications** are best-effort: exact-alarm battery restrictions on some
   OEM Android builds can delay scheduled reminders.
 - **Currency is fixed to BDT.** There is no multi-currency support.
+- **SMS delivery on modern Android** usually requires the app to be the default
+  SMS app for the `SMS_RECEIVED` broadcast to arrive. The receiver is declared
+  and the permission is requested, but if messages do not arrive, fall back to
+  the manual/voice entry paths (the app is fully usable without SMS import).
+- **SMS parsing is rules-based**, like voice; unusual phrasing lands in the
+  review queue for you to confirm or skip rather than being guessed.
 - **Release signing needs a key you provide.** The build falls back to the debug
   key when `android/key.properties` is absent, so a release artifact is only
   publishable once you add your own upload keystore (see below).

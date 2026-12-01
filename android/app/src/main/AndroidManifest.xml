@@ -3,6 +3,11 @@
          without it, because every amount can be typed. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 
+    <!-- SMS import: read incoming messages and match them to ledger entries.
+         Requested at runtime; the app is fully usable without it. -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS"/>
+    <uses-permission android:name="android.permission.READ_SMS"/>
+
     <!-- Everything is local. INTERNET is only needed when the user explicitly
          configures an online interpretation endpoint in Settings. -->
     <uses-permission android:name="android.permission.INTERNET"/>
@@ -61,6 +66,16 @@
         <receiver
             android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
             android:exported="false"/>
+
+        <!-- Receives incoming SMS messages and hands them to the import queue.
+             RECEIVE_SMS is declared above; granted at runtime. -->
+        <receiver
+            android:name=".SmsReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED"/>
+            </intent-filter>
+        </receiver>
 
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

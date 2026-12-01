@@ -23,6 +23,7 @@ import '../features/settings/presentation/data_screen.dart';
 import '../features/settings/presentation/security_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/settings/presentation/voice_settings_screen.dart';
+import '../features/sms/presentation/sms_import_screen.dart';
 import '../features/transactions/presentation/history_screen.dart';
 import '../features/transactions/presentation/transaction_detail_screen.dart';
 import '../features/transactions/presentation/transaction_form_screen.dart';
@@ -228,6 +229,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 LoanDetailScreen(loanId: state.pathParameters['id']!),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/sms/import',
+        name: 'sms-import',
+        builder: (context, state) => const SmsImportScreen(),
       ),
       GoRoute(
         path: '/settings',

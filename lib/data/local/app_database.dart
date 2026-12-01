@@ -31,13 +31,14 @@ part 'app_database.g.dart';
     LoanPayments,
     AppSettings,
     AuditLogs,
+    SmsImportRecords,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -49,7 +50,7 @@ class AppDatabase extends _$AppDatabase {
       // Sequential, forward-only migration steps. Each step must be
       // idempotent-safe and must never lose user data.
       if (from < 2) {
-        // Reserved for schema v2.
+        await m.createTable(smsImportRecords);
       }
       await _createIndices();
     },
@@ -72,6 +73,9 @@ class AppDatabase extends _$AppDatabase {
       'CREATE INDEX IF NOT EXISTS idx_wallet_archived ON wallets(is_archived)',
       'CREATE INDEX IF NOT EXISTS idx_category_kind ON categories(kind)',
       'CREATE INDEX IF NOT EXISTS idx_goal_contrib_goal ON goal_contributions(goal_id)',
+      'CREATE INDEX IF NOT EXISTS idx_sms_received_at ON sms_import_records(received_at)',
+      'CREATE INDEX IF NOT EXISTS idx_sms_status ON sms_import_records(status)',
+      'CREATE INDEX IF NOT EXISTS idx_sms_transaction ON sms_import_records(transaction_id)',
     ];
     for (final statement in statements) {
       await customStatement(statement);
@@ -1064,6 +1068,7 @@ class AppDatabase extends _$AppDatabase {
   /// "clear all data" and by a replace-style restore.
   Future<void> clearAllData() => transaction(() async {
     await delete(transactions).go();
+    await delete(smsImportRecords).go();
     await delete(goalContributions).go();
     await delete(savingsGoals).go();
     await delete(budgetAlerts).go();
@@ -1100,6 +1105,7 @@ class AppDatabase extends _$AppDatabase {
       'loanPayments': await _countOf(loanPayments),
       'appSettings': await _countOf(appSettings),
       'auditLogs': await _countOf(auditLogs),
+      'smsImportRecords': await _countOf(smsImportRecords),
     };
   }
 

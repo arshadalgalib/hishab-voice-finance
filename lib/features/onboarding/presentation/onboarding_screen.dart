@@ -177,6 +177,22 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 ),
               ),
             ),
+            const SizedBox(height: 16),
+            SectionCard(
+              title: 'SMS import (optional)',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: const <Widget>[
+                  Text(
+                    'Hishab can turn incoming SMS messages (mobile-money '
+                    'alerts, bank notifications) into ledger entries. Grant the '
+                    'SMS permission in Settings later if you want this — the app '
+                    'is fully usable without it.',
+                    style: TextStyle(fontSize: 13),
+                  ),
+                ],
+              ),
+            ),
             const SizedBox(height: 24),
             FilledButton.icon(
               onPressed: _saving ? null : _finish,

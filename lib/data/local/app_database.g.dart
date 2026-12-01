@@ -8443,6 +8443,954 @@ class AuditLogsCompanion extends UpdateCompanion<AuditLogRow> {
   }
 }
 
+class $SmsImportRecordsTable extends SmsImportRecords
+    with TableInfo<$SmsImportRecordsTable, SmsImportRecordRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SmsImportRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _addressMeta = const VerificationMeta(
+    'address',
+  );
+  @override
+  late final GeneratedColumn<String> address = GeneratedColumn<String>(
+    'address',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _receivedAtMeta = const VerificationMeta(
+    'receivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> receivedAt =
+      GeneratedColumn<DateTime>(
+    'received_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dayKeyMeta = const VerificationMeta(
+    'dayKey',
+  );
+  @override
+  late final GeneratedColumn<String> dayKey = GeneratedColumn<String>(
+    'day_key',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 10,
+      maxTextLength: 10,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fingerprintMeta = const VerificationMeta(
+    'fingerprint',
+  );
+  @override
+  late final GeneratedColumn<String> fingerprint = GeneratedColumn<String>(
+    'fingerprint',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta(
+    'status',
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<SmsImportStatus, String> status =
+      GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<SmsImportStatus>(
+    $SmsImportRecordsTable.$converterstatus,
+  );
+  static const VerificationMeta _amountPoishaMeta = const VerificationMeta(
+    'amountPoisha',
+  );
+  @override
+  late final GeneratedColumn<int> amountPoisha = GeneratedColumn<int>(
+    'amount_poisha',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _parsedTypeMeta = const VerificationMeta(
+    'parsedType',
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<TransactionType, String>
+  parsedType =
+      GeneratedColumn<String>(
+    'parsed_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<TransactionType>(
+    $SmsImportRecordsTable.$converterparsedType,
+  );
+  static const VerificationMeta _walletIdMeta = const VerificationMeta(
+    'walletId',
+  );
+  @override
+  late final GeneratedColumn<String> walletId = GeneratedColumn<String>(
+    'wallet_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'REFERENCES wallets (id) ON DELETE SET NULL',
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'REFERENCES categories (id) ON DELETE SET NULL',
+  );
+  static const VerificationMeta _transactionIdMeta = const VerificationMeta(
+    'transactionId',
+  );
+  @override
+  late final GeneratedColumn<String> transactionId =
+      GeneratedColumn<String>(
+    'transaction_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'REFERENCES transactions (id) ON DELETE SET NULL',
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _errorMeta = const VerificationMeta('error');
+  @override
+  late final GeneratedColumn<String> error = GeneratedColumn<String>(
+    'error',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    address,
+    body,
+    receivedAt,
+    dayKey,
+    fingerprint,
+    createdAt,
+    status,
+    amountPoisha,
+    parsedType,
+    walletId,
+    categoryId,
+    transactionId,
+    description,
+    error,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sms_import_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SmsImportRecordRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('address')) {
+      context.handle(
+        _addressMeta,
+        address.isAcceptableOrUnknown(
+          data['address']!,
+          _addressMeta,
+        ),
+      );
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyMeta);
+    }
+    if (data.containsKey('received_at')) {
+      context.handle(
+        _receivedAtMeta,
+        receivedAt.isAcceptableOrUnknown(
+          data['received_at']!,
+          _receivedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_receivedAtMeta);
+    }
+    if (data.containsKey('day_key')) {
+      context.handle(
+        _dayKeyMeta,
+        dayKey.isAcceptableOrUnknown(data['day_key']!, _dayKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayKeyMeta);
+    }
+    if (data.containsKey('fingerprint')) {
+      context.handle(
+        _fingerprintMeta,
+        fingerprint.isAcceptableOrUnknown(
+          data['fingerprint']!,
+          _fingerprintMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_fingerprintMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(
+          data['created_at']!,
+          _createdAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('amount_poisha')) {
+      context.handle(
+        _amountPoishaMeta,
+        amountPoisha.isAcceptableOrUnknown(
+          data['amount_poisha']!,
+          _amountPoishaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('parsed_type')) {
+      context.handle(
+        _parsedTypeMeta,
+        parsedType.isAcceptableOrUnknown(
+          data['parsed_type']!,
+          _parsedTypeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('wallet_id')) {
+      context.handle(
+        _walletIdMeta,
+        walletId.isAcceptableOrUnknown(data['wallet_id']!, _walletIdMeta),
+      );
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(
+          data['category_id']!,
+          _categoryIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('transaction_id')) {
+      context.handle(
+        _transactionIdMeta,
+        transactionId.isAcceptableOrUnknown(
+          data['transaction_id']!,
+          _transactionIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('error')) {
+      context.handle(
+        _errorMeta,
+        error.isAcceptableOrUnknown(data['error']!, _errorMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  SmsImportRecordRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SmsImportRecordRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      address: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}address'],
+      ),
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      )!,
+      receivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}received_at'],
+      )!,
+      dayKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day_key'],
+      )!,
+      fingerprint: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fingerprint'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      status: $SmsImportRecordsTable.$converterstatus.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}status'],
+        )!,
+      ),
+      amountPoisha: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_poisha'],
+      ),
+      parsedType: $SmsImportRecordsTable.$converterparsedType.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}parsed_type'],
+        ),
+      ),
+      walletId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}wallet_id'],
+      ),
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      ),
+      transactionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}transaction_id'],
+      ),
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
+      error: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}error'],
+      ),
+    );
+  }
+
+  @override
+  $SmsImportRecordsTable createAlias(String alias) {
+    return $SmsImportRecordsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<SmsImportStatus, String, String> $converterstatus =
+      const EnumNameConverter<SmsImportStatus>(SmsImportStatus.values);
+  static JsonTypeConverter2<TransactionType, String, String>
+  $converterparsedType =
+      const EnumNameConverter<TransactionType>(TransactionType.values);
+}
+
+class SmsImportRecordRow extends DataClass
+    implements Insertable<SmsImportRecordRow> {
+  final String id;
+  final String? address;
+  final String body;
+  final DateTime receivedAt;
+  final String dayKey;
+  final String fingerprint;
+  final DateTime createdAt;
+  final SmsImportStatus status;
+  final int? amountPoisha;
+  final TransactionType? parsedType;
+  final String? walletId;
+  final String? categoryId;
+  final String? transactionId;
+  final String? description;
+  final String? error;
+
+  const SmsImportRecordRow({
+    required this.id,
+    this.address,
+    required this.body,
+    required this.receivedAt,
+    required this.dayKey,
+    required this.fingerprint,
+    required this.createdAt,
+    required this.status,
+    this.amountPoisha,
+    this.parsedType,
+    this.walletId,
+    this.categoryId,
+    this.transactionId,
+    this.description,
+    this.error,
+  });
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || address != null) {
+      map['address'] = Variable<String?>(address);
+    }
+    map['body'] = Variable<String>(body);
+    map['received_at'] = Variable<DateTime>(receivedAt);
+    map['day_key'] = Variable<String>(dayKey);
+    map['fingerprint'] = Variable<String>(fingerprint);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['status'] =
+        Variable<String>($SmsImportRecordsTable.$converterstatus.toSql(status));
+    if (!nullToAbsent || amountPoisha != null) {
+      map['amount_poisha'] = Variable<int?>(amountPoisha);
+    }
+    if (!nullToAbsent || parsedType != null) {
+      map['parsed_type'] =
+          Variable<String?>($SmsImportRecordsTable.$converterparsedType
+              .toSql(parsedType));
+    }
+    if (!nullToAbsent || walletId != null) {
+      map['wallet_id'] = Variable<String?>(walletId);
+    }
+    if (!nullToAbsent || categoryId != null) {
+      map['category_id'] = Variable<String?>(categoryId);
+    }
+    if (!nullToAbsent || transactionId != null) {
+      map['transaction_id'] = Variable<String?>(transactionId);
+    }
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String?>(description);
+    }
+    if (!nullToAbsent || error != null) {
+      map['error'] = Variable<String?>(error);
+    }
+    return map;
+  }
+
+  SmsImportRecordsCompanion toCompanion(bool nullToAbsent) {
+    return SmsImportRecordsCompanion(
+      id: Value(id),
+      address: address == null && nullToAbsent
+          ? const Value.absent()
+          : Value(address),
+      body: Value(body),
+      receivedAt: Value(receivedAt),
+      dayKey: Value(dayKey),
+      fingerprint: Value(fingerprint),
+      createdAt: Value(createdAt),
+      status: Value(status),
+      amountPoisha:
+          amountPoisha == null && nullToAbsent
+              ? const Value.absent()
+              : Value(amountPoisha),
+      parsedType:
+          parsedType == null && nullToAbsent
+              ? const Value.absent()
+              : Value(parsedType),
+      walletId:
+          walletId == null && nullToAbsent
+              ? const Value.absent()
+              : Value(walletId),
+      categoryId:
+          categoryId == null && nullToAbsent
+              ? const Value.absent()
+              : Value(categoryId),
+      transactionId:
+          transactionId == null && nullToAbsent
+              ? const Value.absent()
+              : Value(transactionId),
+      description:
+          description == null && nullToAbsent
+              ? const Value.absent()
+              : Value(description),
+      error: error == null && nullToAbsent
+          ? const Value.absent()
+          : Value(error),
+    );
+  }
+
+  factory SmsImportRecordRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SmsImportRecordRow(
+      id: serializer.fromJson<String>(json['id']),
+      address: serializer.fromJson<String?>(json['address']),
+      body: serializer.fromJson<String>(json['body']),
+      receivedAt: serializer.fromJson<DateTime>(json['receivedAt']),
+      dayKey: serializer.fromJson<String>(json['dayKey']),
+      fingerprint: serializer.fromJson<String>(json['fingerprint']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      status: serializer.fromJson<SmsImportStatus>(json['status']),
+      amountPoisha: serializer.fromJson<int?>(json['amountPoisha']),
+      parsedType: serializer.fromJson<TransactionType?>(json['parsedType']),
+      walletId: serializer.fromJson<String?>(json['walletId']),
+      categoryId: serializer.fromJson<String?>(json['categoryId']),
+      transactionId: serializer.fromJson<String?>(json['transactionId']),
+      description: serializer.fromJson<String?>(json['description']),
+      error: serializer.fromJson<String?>(json['error']),
+    );
+  }
+
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'address': serializer.toJson<String?>(address),
+      'body': serializer.toJson<String>(body),
+      'receivedAt': serializer.toJson<DateTime>(receivedAt),
+      'dayKey': serializer.toJson<String>(dayKey),
+      'fingerprint': serializer.toJson<String>(fingerprint),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'status': serializer.toJson<SmsImportStatus>(status),
+      'amountPoisha': serializer.toJson<int?>(amountPoisha),
+      'parsedType': serializer.toJson<TransactionType?>(parsedType),
+      'walletId': serializer.toJson<String?>(walletId),
+      'categoryId': serializer.toJson<String?>(categoryId),
+      'transactionId': serializer.toJson<String?>(transactionId),
+      'description': serializer.toJson<String?>(description),
+      'error': serializer.toJson<String?>(error),
+    };
+  }
+
+  SmsImportRecordRow copyWith({
+    String? id,
+    Value<String?> address = const Value.absent(),
+    String? body,
+    DateTime? receivedAt,
+    String? dayKey,
+    String? fingerprint,
+    DateTime? createdAt,
+    SmsImportStatus? status,
+    Value<int?> amountPoisha = const Value.absent(),
+    Value<TransactionType?> parsedType = const Value.absent(),
+    Value<String?> walletId = const Value.absent(),
+    Value<String?> categoryId = const Value.absent(),
+    Value<String?> transactionId = const Value.absent(),
+    Value<String?> description = const Value.absent(),
+    Value<String?> error = const Value.absent(),
+  }) =>
+      SmsImportRecordRow(
+        id: id ?? this.id,
+        address: address.present ? address.value : this.address,
+        body: body ?? this.body,
+        receivedAt: receivedAt ?? this.receivedAt,
+        dayKey: dayKey ?? this.dayKey,
+        fingerprint: fingerprint ?? this.fingerprint,
+        createdAt: createdAt ?? this.createdAt,
+        status: status ?? this.status,
+        amountPoisha: amountPoisha.present
+            ? amountPoisha.value
+            : this.amountPoisha,
+        parsedType: parsedType.present
+            ? parsedType.value
+            : this.parsedType,
+        walletId: walletId.present ? walletId.value : this.walletId,
+        categoryId: categoryId.present ? categoryId.value : this.categoryId,
+        transactionId: transactionId.present
+            ? transactionId.value
+            : this.transactionId,
+        description: description.present
+            ? description.value
+            : this.description,
+        error: error.present ? error.value : this.error,
+      );
+
+  SmsImportRecordRow copyWithCompanion(SmsImportRecordsCompanion data) {
+    return SmsImportRecordRow(
+      id: data.id.present ? data.id.value : this.id,
+      address: data.address.present ? data.address.value : this.address,
+      body: data.body.present ? data.body.value : this.body,
+      receivedAt: data.receivedAt.present
+          ? data.receivedAt.value
+          : this.receivedAt,
+      dayKey: data.dayKey.present ? data.dayKey.value : this.dayKey,
+      fingerprint: data.fingerprint.present
+          ? data.fingerprint.value
+          : this.fingerprint,
+      createdAt: data.createdAt.present
+          ? data.createdAt.value
+          : this.createdAt,
+      status: data.status.present ? data.status.value : this.status,
+      amountPoisha: data.amountPoisha.present
+          ? data.amountPoisha.value
+          : this.amountPoisha,
+      parsedType: data.parsedType.present
+          ? data.parsedType.value
+          : this.parsedType,
+      walletId: data.walletId.present ? data.walletId.value : this.walletId,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      transactionId: data.transactionId.present
+          ? data.transactionId.value
+          : this.transactionId,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      error: data.error.present ? data.error.value : this.error,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SmsImportRecordRow(')
+          ..write('id: $id, ')
+          ..write('address: $address, ')
+          ..write('body: $body, ')
+          ..write('receivedAt: $receivedAt, ')
+          ..write('dayKey: $dayKey, ')
+          ..write('fingerprint: $fingerprint, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('status: $status, ')
+          ..write('amountPoisha: $amountPoisha, ')
+          ..write('parsedType: $parsedType, ')
+          ..write('walletId: $walletId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('transactionId: $transactionId, ')
+          ..write('description: $description, ')
+          ..write('error: $error')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    address,
+    body,
+    receivedAt,
+    dayKey,
+    fingerprint,
+    createdAt,
+    status,
+    amountPoisha,
+    parsedType,
+    walletId,
+    categoryId,
+    transactionId,
+    description,
+    error,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SmsImportRecordRow &&
+          other.id == this.id &&
+          other.address == this.address &&
+          other.body == this.body &&
+          other.receivedAt == this.receivedAt &&
+          other.dayKey == this.dayKey &&
+          other.fingerprint == this.fingerprint &&
+          other.createdAt == this.createdAt &&
+          other.status == this.status &&
+          other.amountPoisha == this.amountPoisha &&
+          other.parsedType == this.parsedType &&
+          other.walletId == this.walletId &&
+          other.categoryId == this.categoryId &&
+          other.transactionId == this.transactionId &&
+          other.description == this.description &&
+          other.error == this.error);
+}
+
+class SmsImportRecordsCompanion
+    extends UpdateCompanion<SmsImportRecordRow> {
+  final Value<String> id;
+  final Value<String?> address;
+  final Value<String> body;
+  final Value<DateTime> receivedAt;
+  final Value<String> dayKey;
+  final Value<String> fingerprint;
+  final Value<DateTime> createdAt;
+  final Value<SmsImportStatus> status;
+  final Value<int?> amountPoisha;
+  final Value<TransactionType?> parsedType;
+  final Value<String?> walletId;
+  final Value<String?> categoryId;
+  final Value<String?> transactionId;
+  final Value<String?> description;
+  final Value<String?> error;
+  final Value<int> rowid;
+  const SmsImportRecordsCompanion({
+    this.id = const Value.absent(),
+    this.address = const Value.absent(),
+    this.body = const Value.absent(),
+    this.receivedAt = const Value.absent(),
+    this.dayKey = const Value.absent(),
+    this.fingerprint = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.status = const Value.absent(),
+    this.amountPoisha = const Value.absent(),
+    this.parsedType = const Value.absent(),
+    this.walletId = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.transactionId = const Value.absent(),
+    this.description = const Value.absent(),
+    this.error = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SmsImportRecordsCompanion.insert({
+    required String id,
+    this.address = const Value.absent(),
+    required String body,
+    required DateTime receivedAt,
+    required String dayKey,
+    required String fingerprint,
+    required DateTime createdAt,
+    required SmsImportStatus status,
+    this.amountPoisha = const Value.absent(),
+    this.parsedType = const Value.absent(),
+    this.walletId = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.transactionId = const Value.absent(),
+    this.description = const Value.absent(),
+    this.error = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       body = Value(body),
+       receivedAt = Value(receivedAt),
+       dayKey = Value(dayKey),
+       fingerprint = Value(fingerprint),
+       createdAt = Value(createdAt),
+       status = Value(status);
+  static Insertable<SmsImportRecordRow> custom({
+    Expression<String>? id,
+    Expression<String?>? address,
+    Expression<String>? body,
+    Expression<DateTime>? receivedAt,
+    Expression<String>? dayKey,
+    Expression<String>? fingerprint,
+    Expression<DateTime>? createdAt,
+    Expression<SmsImportStatus>? status,
+    Expression<int?>? amountPoisha,
+    Expression<TransactionType?>? parsedType,
+    Expression<String?>? walletId,
+    Expression<String?>? categoryId,
+    Expression<String?>? transactionId,
+    Expression<String?>? description,
+    Expression<String?>? error,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (address != null) 'address': address,
+      if (body != null) 'body': body,
+      if (receivedAt != null) 'received_at': receivedAt,
+      if (dayKey != null) 'day_key': dayKey,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (createdAt != null) 'created_at': createdAt,
+      if (status != null) 'status': status,
+      if (amountPoisha != null) 'amount_poisha': amountPoisha,
+      if (parsedType != null) 'parsed_type': parsedType,
+      if (walletId != null) 'wallet_id': walletId,
+      if (categoryId != null) 'category_id': categoryId,
+      if (transactionId != null) 'transaction_id': transactionId,
+      if (description != null) 'description': description,
+      if (error != null) 'error': error,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SmsImportRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<String?>? address,
+    Value<String>? body,
+    Value<DateTime>? receivedAt,
+    Value<String>? dayKey,
+    Value<String>? fingerprint,
+    Value<DateTime>? createdAt,
+    Value<SmsImportStatus>? status,
+    Value<int?>? amountPoisha,
+    Value<TransactionType?>? parsedType,
+    Value<String?>? walletId,
+    Value<String?>? categoryId,
+    Value<String?>? transactionId,
+    Value<String?>? description,
+    Value<String?>? error,
+    Value<int>? rowid,
+  }) {
+    return SmsImportRecordsCompanion(
+      id: id ?? this.id,
+      address: address ?? this.address,
+      body: body ?? this.body,
+      receivedAt: receivedAt ?? this.receivedAt,
+      dayKey: dayKey ?? this.dayKey,
+      fingerprint: fingerprint ?? this.fingerprint,
+      createdAt: createdAt ?? this.createdAt,
+      status: status ?? this.status,
+      amountPoisha: amountPoisha ?? this.amountPoisha,
+      parsedType: parsedType ?? this.parsedType,
+      walletId: walletId ?? this.walletId,
+      categoryId: categoryId ?? this.categoryId,
+      transactionId: transactionId ?? this.transactionId,
+      description: description ?? this.description,
+      error: error ?? this.error,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (address.present) {
+      map['address'] = Variable<String?>(address.value);
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (receivedAt.present) {
+      map['received_at'] = Variable<DateTime>(receivedAt.value);
+    }
+    if (dayKey.present) {
+      map['day_key'] = Variable<String>(dayKey.value);
+    }
+    if (fingerprint.present) {
+      map['fingerprint'] = Variable<String>(fingerprint.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (status.present) {
+      map['status'] =
+          Variable<String>($SmsImportRecordsTable.$converterstatus.toSql(
+        status.value,
+      ));
+    }
+    if (amountPoisha.present) {
+      map['amount_poisha'] = Variable<int?>(amountPoisha.value);
+    }
+    if (parsedType.present) {
+      map['parsed_type'] =
+          Variable<String?>($SmsImportRecordsTable.$converterparsedType
+              .toSql(parsedType.value));
+    }
+    if (walletId.present) {
+      map['wallet_id'] = Variable<String?>(walletId.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String?>(categoryId.value);
+    }
+    if (transactionId.present) {
+      map['transaction_id'] = Variable<String?>(transactionId.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String?>(description.value);
+    }
+    if (error.present) {
+      map['error'] = Variable<String?>(error.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SmsImportRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('address: $address, ')
+          ..write('body: $body, ')
+          ..write('receivedAt: $receivedAt, ')
+          ..write('dayKey: $dayKey, ')
+          ..write('fingerprint: $fingerprint, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('status: $status, ')
+          ..write('amountPoisha: $amountPoisha, ')
+          ..write('parsedType: $parsedType, ')
+          ..write('walletId: $walletId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('transactionId: $transactionId, ')
+          ..write('description: $description, ')
+          ..write('error: $error, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -8460,6 +9408,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $LoanPaymentsTable loanPayments = $LoanPaymentsTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
   late final $AuditLogsTable auditLogs = $AuditLogsTable(this);
+  late final $SmsImportRecordsTable smsImportRecords =
+      $SmsImportRecordsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -8478,6 +9428,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     loanPayments,
     appSettings,
     auditLogs,
+    smsImportRecords,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -8557,6 +9508,27 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('loan_payments', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'wallets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('sms_import_records', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'categories',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('sms_import_records', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'transactions',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('sms_import_records', kind: UpdateKind.update)],
     ),
   ]);
 }

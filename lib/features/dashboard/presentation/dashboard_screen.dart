@@ -21,6 +21,7 @@ class DashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final pending = ref.watch(pendingRecurringProvider);
+    final smsPending = ref.watch(pendingSmsCountProvider);
     final budgets = ref.watch(budgetProgressProvider);
     final dueCount = pending.value?.length ?? 0;
     final flagged = (budgets.value ?? const <BudgetProgress>[])
@@ -55,6 +56,10 @@ class DashboardScreen extends ConsumerWidget {
             if (dueCount > 0) ...<Widget>[
               const SizedBox(height: 16),
               _DueBanner(count: dueCount),
+            ],
+            if (smsPending > 0) ...<Widget>[
+              const SizedBox(height: 16),
+              _SmsPendingBanner(count: smsPending),
             ],
             if (flagged.isNotEmpty) ...<Widget>[
               const SizedBox(height: 16),
@@ -341,6 +346,42 @@ class _DueBanner extends StatelessWidget {
             ),
             TextButton(
               onPressed: () => context.push('/recurring'),
+              child: const Text('Review'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Nudge for SMS messages waiting to be imported into the ledger.
+class _SmsPendingBanner extends ConsumerWidget {
+  const _SmsPendingBanner({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    return Card(
+      color: AppColors.info.withValues(alpha: 0.12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: <Widget>[
+            const Icon(Icons.sms, color: AppColors.info),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                count == 1
+                    ? '1 SMS message is waiting to be imported.'
+                    : '$count SMS messages are waiting to be imported.',
+                style: theme.textTheme.bodyMedium,
+              ),
+            ),
+            TextButton(
+              onPressed: () => context.push('/sms/import'),
               child: const Text('Review'),
             ),
           ],

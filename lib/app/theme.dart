@@ -14,6 +14,7 @@ class AppColors {
   static const Color expense = Color(0xFFC62828);
   static const Color transfer = Color(0xFF1565C0);
   static const Color warning = Color(0xFFEF6C00);
+  static const Color info = Color(0xFF1565C0);
 
   static Color forType(Object type) {
     final name = type.toString();
